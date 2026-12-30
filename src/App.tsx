@@ -43,6 +43,8 @@ export default function App() {
         nextView();
       } else if (e.key === "ArrowLeft") {
         previousView();
+      } else if (e.ctrlKey && e.key === "Tab") {
+        e.shiftKey ? previousView() : nextView();
       }
     };
     window.addEventListener("keydown", onKeyDown);
