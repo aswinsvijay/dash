@@ -46,6 +46,7 @@ const useStyles = makeStyles({
     flexDirection: "column",
     gap: "12px",
     borderRadius: tokens.borderRadiusXLarge,
+    background: "rgba(128, 128, 128, 0.1)",
   },
   iconBadge: {
     width: "36px",
