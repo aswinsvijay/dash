@@ -20,6 +20,17 @@ export default function App() {
   const activeView = DASHBOARD_VIEWS[activeViewIndex];
   const ActiveComponent = activeView.component;
 
+  const nextView = () => {
+    setActiveViewIndex((current) => (current + 1) % DASHBOARD_VIEWS.length);
+  };
+
+  const previousView = () => {
+    setActiveViewIndex(
+      (current) =>
+        (current + DASHBOARD_VIEWS.length - 1) % DASHBOARD_VIEWS.length,
+    );
+  };
+
   useEffect(() => {
     const onKeyDown = async (e: KeyboardEvent) => {
       if (e.key >= "1" && e.key <= "9") {
@@ -28,6 +39,10 @@ export default function App() {
           e.preventDefault();
           setActiveViewIndex(idx);
         }
+      } else if (e.key === "ArrowRight") {
+        nextView();
+      } else if (e.key === "ArrowLeft") {
+        previousView();
       }
     };
     window.addEventListener("keydown", onKeyDown);
