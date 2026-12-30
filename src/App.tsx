@@ -132,14 +132,26 @@ export default function App() {
           </div>
 
           <main
-            key={activeView.id}
             style={{
               flex: 1,
               minWidth: 0,
               overflow: "auto",
             }}
           >
-            <ActiveComponent />
+            {DASHBOARD_VIEWS.map((view, index) => {
+              const Component = view.component;
+
+              return (
+                <div
+                  key={view.id}
+                  style={{
+                    display: index === activeViewIndex ? "block" : "none",
+                  }}
+                >
+                  <Component />
+                </div>
+              );
+            })}
           </main>
         </div>
       </div>
