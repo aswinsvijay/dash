@@ -12,13 +12,12 @@ import { Effect, getCurrentWindow } from "@tauri-apps/api/window";
 import "./index.css";
 
 export default function App() {
-  const [activeViewId, setActiveViewId] = useState(DASHBOARD_VIEWS[0].id);
+  const [activeViewIndex, setActiveViewIndex] = useState(0);
   const [collapsed, setCollapsed] = useState(false);
   const [isDark, setIsDark] = useState(true);
   const [now, setNow] = useState(() => new Date());
 
-  const activeView =
-    DASHBOARD_VIEWS.find((v) => v.id === activeViewId) ?? DASHBOARD_VIEWS[0];
+  const activeView = DASHBOARD_VIEWS[activeViewIndex];
   const ActiveComponent = activeView.component;
 
   useEffect(() => {
@@ -27,7 +26,7 @@ export default function App() {
         const idx = Number(e.key) - 1;
         if (DASHBOARD_VIEWS[idx]) {
           e.preventDefault();
-          setActiveViewId(DASHBOARD_VIEWS[idx].id);
+          setActiveViewIndex(idx);
         }
       }
     };
@@ -88,7 +87,7 @@ export default function App() {
             activeId={activeView.id}
             collapsed={collapsed}
             onToggleCollapse={() => setCollapsed((c) => !c)}
-            onSelect={setActiveViewId}
+            onSelect={setActiveViewIndex}
           />
 
           <div

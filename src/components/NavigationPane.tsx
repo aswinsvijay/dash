@@ -11,7 +11,7 @@ interface NavigationPaneProps {
   activeId: string;
   collapsed?: boolean;
   onToggleCollapse?: () => void;
-  onSelect: (id: string) => void;
+  onSelect: (index: number) => void;
 }
 
 const DEFAULT_ICON_COLORS = [
@@ -72,7 +72,7 @@ export function NavigationPane({
           <button
             key={view.id}
             type="button"
-            onClick={() => onSelect(view.id)}
+            onClick={() => onSelect(index)}
             aria-current={isActive ? "page" : undefined}
             style={{
               position: "relative",
