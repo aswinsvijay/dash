@@ -18,7 +18,6 @@ export default function App() {
   const [now, setNow] = useState(() => new Date());
 
   const activeView = DASHBOARD_VIEWS[activeViewIndex];
-  const ActiveComponent = activeView.component;
 
   const nextView = () => {
     setActiveViewIndex((current) => (current + 1) % DASHBOARD_VIEWS.length);
