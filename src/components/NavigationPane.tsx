@@ -55,12 +55,10 @@ export function NavigationPane({
     <nav
       aria-label="Primary navigation"
       style={{
-        width: "100%",
         display: "flex",
         alignItems: "center",
         gap: 16,
         overflowX: "auto",
-        flexShrink: 0,
         boxSizing: "border-box",
       }}
     >

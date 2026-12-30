@@ -98,36 +98,57 @@ export default function App() {
             overflow: "hidden",
           }}
         >
-          <NavigationPane
-            views={DASHBOARD_VIEWS}
-            activeId={activeView.id}
-            collapsed={collapsed}
-            onToggleCollapse={() => setCollapsed((c) => !c)}
-            onSelect={setActiveViewIndex}
-          />
-
           <div
             style={{
               display: "flex",
-              flexDirection: "column",
-              gap: "12px",
+              width: "100%",
+              justifyContent: "space-between",
             }}
           >
-            <span style={{ fontSize: 44, fontWeight: 600 }}>
-              {now.toLocaleTimeString([], {
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit",
-              })}
-            </span>
-            <span style={{ fontSize: 15, color: "var(--subtle-text)" }}>
-              {now.toLocaleDateString([], {
-                weekday: "long",
-                month: "long",
-                day: "numeric",
-                year: "numeric",
-              })}
-            </span>
+            <NavigationPane
+              views={DASHBOARD_VIEWS}
+              activeId={activeView.id}
+              collapsed={collapsed}
+              onToggleCollapse={() => setCollapsed((c) => !c)}
+              onSelect={setActiveViewIndex}
+            />
+
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "end",
+                gap: "12px",
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: "monospace",
+                  fontSize: 44,
+                  fontWeight: 600,
+                }}
+              >
+                {now.toLocaleTimeString([], {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  second: "2-digit",
+                })}
+              </span>
+              <span
+                style={{
+                  fontFamily: "monospace",
+                  fontSize: 15,
+                  color: "var(--subtle-text)",
+                }}
+              >
+                {now.toLocaleDateString([], {
+                  weekday: "long",
+                  month: "long",
+                  day: "numeric",
+                  year: "numeric",
+                })}
+              </span>
+            </div>
           </div>
 
           <main
