@@ -118,13 +118,13 @@ export default function App() {
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "end",
-                gap: "12px",
+                gap: "6px",
               }}
             >
               <span
                 style={{
                   fontFamily: "monospace",
-                  fontSize: 44,
+                  fontSize: 36,
                   fontWeight: 600,
                 }}
               >
