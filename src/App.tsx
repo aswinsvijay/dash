@@ -55,7 +55,7 @@ export default function App() {
 
     appWindow.setTheme(isDark ? "dark" : "light");
     appWindow.setEffects({
-      effects: [Effect.Mica],
+      effects: [Effect.Tabbed],
     });
   }, [isDark]);
 
