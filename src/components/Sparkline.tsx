@@ -29,7 +29,12 @@ export function Sparkline({
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
-      style={{ width: "100%", height, display: "block", overflow: "visible" }}
+      style={{
+        width: "100%",
+        flex: 1,
+        display: "block",
+        overflow: "visible",
+      }}
       preserveAspectRatio="none"
     >
       <defs>
@@ -43,9 +48,10 @@ export function Sparkline({
         d={linePath}
         fill="none"
         stroke={color}
-        strokeWidth="2"
+        strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
       />
     </svg>
   );
