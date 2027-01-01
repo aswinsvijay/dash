@@ -30,7 +30,6 @@ interface WeatherResponse {
   };
 }
 
-const LOCATION_KEY = "fluentdash.weatherLocation";
 const DEFAULT_LOCATION: SavedLocation = {
   name: "Seattle, WA",
   latitude: 47.6062,
@@ -48,14 +47,7 @@ function describeWmo(code: number): { label: string; emoji: string } {
 }
 
 export function WeatherView() {
-  const [location, setLocation] = useState<SavedLocation>(() => {
-    try {
-      const saved = localStorage.getItem(LOCATION_KEY);
-      return saved ? JSON.parse(saved) : DEFAULT_LOCATION;
-    } catch {
-      return DEFAULT_LOCATION;
-    }
-  });
+  const [location, setLocation] = useState<SavedLocation>(DEFAULT_LOCATION);
   const [query, setQuery] = useState("");
   const [weather, setWeather] = useState<WeatherResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -79,7 +71,6 @@ export function WeatherView() {
   };
 
   useEffect(() => {
-    localStorage.setItem(LOCATION_KEY, JSON.stringify(location));
     fetchWeather(location);
     const timer = setInterval(() => fetchWeather(location), 15 * 60 * 1000);
     return () => clearInterval(timer);
