@@ -12,13 +12,12 @@ export function Sparkline({
   height = 56,
 }: SparklineProps) {
   const width = 260;
-  const safeMax = Math.max(max, 1);
   const points = data.length > 1 ? data : [0, ...data];
 
   const coords = points.map((val, idx) => {
     const x = (idx / (points.length - 1)) * width;
-    const clamped = Math.min(Math.max(val, 0), safeMax);
-    const y = height - (clamped / safeMax) * (height - 6) - 3;
+    const clamped = Math.min(Math.max(val, 0), max);
+    const y = height - (clamped / max) * (height - 6) - 3;
     return `${x.toFixed(1)},${y.toFixed(1)}`;
   });
 
