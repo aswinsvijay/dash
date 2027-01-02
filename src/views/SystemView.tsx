@@ -146,6 +146,9 @@ export function SystemView() {
   const [rxHistory, setRxHistory] = useState(
     Array.from<number>({ length: HISTORY_LEN }).fill(0),
   );
+  const [txHistory, setTxHistory] = useState(
+    Array.from<number>({ length: HISTORY_LEN }).fill(0),
+  );
 
   useEffect(() => {
     let mounted = true;
@@ -172,6 +175,10 @@ export function SystemView() {
         setRxHistory((prev) => [
           ...prev.slice(-(HISTORY_LEN - 1)),
           data.netRxBytesPerSec / 1024,
+        ]);
+        setTxHistory((prev) => [
+          ...prev.slice(-(HISTORY_LEN - 1)),
+          data.netTxBytesPerSec / 1024,
         ]);
       } catch (err) {
         console.error("Failed to fetch metrics:", err);
@@ -200,7 +207,8 @@ export function SystemView() {
       : 0;
   const swapPct =
     metrics.totalSwap > 0 ? (metrics.usedSwap / metrics.totalSwap) * 100 : 0;
-  const maxRxKb = Math.max(100, ...rxHistory);
+  const maxRxKb = Math.max(...rxHistory);
+  const maxTxKb = Math.max(...txHistory);
 
   const gpu = metrics.gpus[0];
   const vramPct =
@@ -463,12 +471,21 @@ export function SystemView() {
             </div>
           </div>
 
-          <Sparkline data={rxHistory} max={maxRxKb} color="#6ccb5f" />
+          <Sparkline
+            data={rxHistory}
+            max={Math.max(maxRxKb, maxTxKb)}
+            color="#6ccb5f"
+          />
+          <Sparkline
+            data={txHistory}
+            max={Math.max(maxRxKb, maxTxKb)}
+            color="#6ccb5f55"
+          />
 
           <CardFooter style={{ padding: 0 }}>
             <div className={`${styles.footerRow} tabular-nums`}>
-              <span>Download history ({HISTORY_LEN}s)</span>
-              <span>Peak: {formatRate(maxRxKb * 1024)}</span>
+              <span>Peak download: {formatRate(maxRxKb * 1024)}</span>
+              <span>Peak upload: {formatRate(maxTxKb * 1024)}</span>
             </div>
           </CardFooter>
         </Card>
