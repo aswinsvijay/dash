@@ -31,18 +31,9 @@ export default function App() {
   };
 
   useEffect(() => {
-    const onKeyDown = async (e: KeyboardEvent) => {
-      if (e.key >= "1" && e.key <= "9") {
-        const idx = Number(e.key) - 1;
-        if (DASHBOARD_VIEWS[idx]) {
-          e.preventDefault();
-          setActiveViewIndex(idx);
-        }
-      } else if (e.key === "ArrowRight") {
-        nextView();
-      } else if (e.key === "ArrowLeft") {
-        previousView();
-      } else if (e.ctrlKey && e.key === "Tab") {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey && e.key === "Tab") {
+        e.preventDefault();
         e.shiftKey ? previousView() : nextView();
       }
     };
