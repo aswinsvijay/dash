@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Button, Input } from "@fluentui/react-components";
 import { Location20Regular, Search20Regular } from "@fluentui/react-icons";
 
@@ -28,6 +28,8 @@ interface WeatherResponse {
     temperature_2m_min: number[];
     precipitation_probability_max: number[];
   };
+  timezone: string;
+  utc_offset_seconds: number;
 }
 
 const DEFAULT_LOCATION: SavedLocation = {
@@ -102,6 +104,27 @@ export function WeatherView() {
   const currentInfo = weather
     ? describeWmo(weather.current.weather_code)
     : { label: "Loading...", emoji: "🌤️" };
+
+  const hourlyCount = 12;
+  const hourlyStartIndex = useMemo(() => {
+    if (!weather) {
+      return null;
+    }
+
+    const tzOffsetMinutes = Math.abs(weather.utc_offset_seconds / 60);
+    const sign = weather.utc_offset_seconds < 0 ? "-" : "+";
+    const [hh, mm] = [
+      `${Math.floor(tzOffsetMinutes / 60)}`,
+      `${tzOffsetMinutes % 60}`,
+    ];
+    const tzSuffix = `${sign}${hh.padStart(2, "0")}:${mm.padStart(2, "0")}`;
+
+    const index = weather.hourly.time.findIndex(
+      (iso) => new Date(`${iso}${tzSuffix}`) > new Date(),
+    );
+
+    return Math.max(index, 0);
+  }, [weather]);
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
@@ -196,7 +219,7 @@ export function WeatherView() {
           {/* Next 12 Hours */}
           <div>
             <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 12 }}>
-              Hourly Forecast
+              12-Hour Forecast
             </div>
             <div
               style={{
@@ -204,9 +227,13 @@ export function WeatherView() {
                 gridTemplateColumns: "repeat(auto-fit, minmax(72px, 1fr))",
                 gap: 8,
                 textAlign: "center",
+                overflowX: "auto",
               }}
             >
-              {weather.hourly.time.slice(0, 12).map((iso, i) => {
+              {Array.from({ length: hourlyCount }).map((_, idx) => {
+                const i = idx + (hourlyStartIndex ?? 0);
+                const iso = weather.hourly.time[i];
+
                 const hour = new Date(iso).toLocaleTimeString([], {
                   hour: "numeric",
                 });
@@ -220,9 +247,7 @@ export function WeatherView() {
                       background: "rgba(128, 128, 128, 0.08)",
                     }}
                   >
-                    <div style={{ fontSize: 11, color: "var(--subtle-text)" }}>
-                      {hour}
-                    </div>
+                    <div style={{ fontSize: 11 }}>{hour}</div>
                     <div style={{ fontSize: 20, margin: "6px 0" }}>
                       {info.emoji}
                     </div>
